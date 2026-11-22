@@ -11,6 +11,7 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - [ ] **Send now** (Ctrl+X then Ctrl+S, like Claude Code): while Quill is busy, send your message straight away instead of waiting until the current step is done
 - [ ] **Up arrow** in the message box brings back your previous message to edit and send again, like Claude Code
 - [ ] Paste images into the message box
+- [ ] **Ctrl+V pastes** into the message box. Copying already works with Ctrl+C (drag over Quill's or Plume's text), but pasting still needs Ctrl+Shift+V. Ctrl+V should paste from the desktop clipboard too
 
 ## Later / ideas
 - [ ] A floating Quill/Plume bubble on Android that talks to Claude Code on your computer

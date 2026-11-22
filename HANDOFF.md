@@ -1,9 +1,9 @@
 # 🤝 Handoff: Quill, 2026-11-20 (evening)
 
-Where things stand for the next chat. **Nothing below is committed yet.** It's all in the working tree on `main`, waiting for testing and approval.
-(This repo is public: decide whether this file gets committed, or delete it after the next chat.)
+Where things stand for the next chat. The work below was committed and pushed to `main` as 1480184 (2026-11-20). The hand tests and the v0.5.0 release are still to do.
+(This repo is public: decide whether this file stays in it.)
 
-## What was built this chat (all uncommitted)
+## What was built this chat
 Full list: CHANGELOG.md → *Unreleased*. In short:
 
 1. **Characters have their own voice** (started before this chat): `PERSONAS` + `persona_note()` in `quill/characters.py`. A `/character` switch mid-chat adds a `[Quill note: …]` to the next message, and `sessions.strip_quill_note()` hides it from history.
@@ -48,6 +48,8 @@ Full list: CHANGELOG.md → *Unreleased*. In short:
 - Sent messages (the `#you` line, max 3 rows today) become a wrapping box that grows to 3 rows and then scrolls like the bubble, with the same "don't pull me down while I read" behaviour, so earlier messages can be read back.
 - **Send now: Ctrl+X then Ctrl+S** (the user's description of Claude Code's chord). While Quill is busy, a typed message normally waits: it's handed to Claude Code, which reads it once the current step finishes ("Got it. I'll read that as soon as I finish this step"). This chord skips that wait and sends the message straight away. That probably means interrupting the current step (like Esc), then sending at once, and the bubble should say so. Before building, check how the installed Claude Code does it in headless mode, so Quill matches.
 - **Up arrow** in the message box recalls your previous message to edit and resend (Claude Code style). It should probably work only when the cursor is on the first line, so moving around a multi-line message still works.
+
+- **Ctrl+V to paste** (asked 2026-11-21). Ctrl+C already copies anything Quill or Plume says (drag + Ctrl+C), but pasting into the message box only works with Ctrl+Shift+V, which the terminal does itself. Likely cause: Textual's `TextArea` maps Ctrl+V to `app.clipboard`, Textual's own in-app clipboard, not the desktop one, so it pastes nothing (or only what Quill copied). Fix idea: in `ChatBox._on_key` (`quill/widgets.py`), catch `ctrl+v` and insert the output of `wl-paste --no-newline` (Wayland) or `xclip -selection clipboard -o` / `xsel --clipboard --output` (X11), the reverse of `copy_to_clipboard()` in `app.py`. Fall back to `app.clipboard` if no tool is found. Test in Konsole (tower) and xfce4-terminal (tecra), with multi-line text too.
 
 ## Ideas noted, not started
 - Character voices editable in `config.md` (ROADMAP "Later").
