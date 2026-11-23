@@ -51,6 +51,13 @@ Full list: CHANGELOG.md → *Unreleased*. In short:
 
 - **Ctrl+V to paste** (asked 2026-11-21). Ctrl+C already copies anything Quill or Plume says (drag + Ctrl+C), but pasting into the message box only works with Ctrl+Shift+V, which the terminal does itself. Likely cause: Textual's `TextArea` maps Ctrl+V to `app.clipboard`, Textual's own in-app clipboard, not the desktop one, so it pastes nothing (or only what Quill copied). Fix idea: in `ChatBox._on_key` (`quill/widgets.py`), catch `ctrl+v` and insert the output of `wl-paste --no-newline` (Wayland) or `xclip -selection clipboard -o` / `xsel --clipboard --output` (X11), the reverse of `copy_to_clipboard()` in `app.py`. Fall back to `app.clipboard` if no tool is found. Test in Konsole (tower) and xfce4-terminal (tecra), with multi-line text too.
 
+## Phone setup (2026-11-22, done and working)
+Documented in `docs/phone.md` (README → *Bonus: Quill on your phone*). The user's own S25 setup:
+- Termux 0.118.3 + Termux:Widget v0.15.0, both GitHub builds (same signing key).
+- `~/.shortcuts/Quill` and `Plume` run `ssh -t -o ConnectTimeout=10 dalaran "tmux new -A -s quill -c /run/media/system/Deep_Storage bash -lc quill"`. Deep_Storage holds GitHub Projects + Claude Projects on dalaran. On SSH failure (255) they say to check Tailscale.
+- `~/.termux/termux.properties` has a KEYBOARD key added. Quill captures taps, so tapping the input doesn't open the keyboard.
+- Typing works, and leaving/returning to the app works. Still to try: `/exit` from the phone, and the wrap-up countdown there.
+
 ## Ideas noted, not started
 - Character voices editable in `config.md` (ROADMAP "Later").
 - F2 history that updates live while it's open (ROADMAP "Later"). Today it's a snapshot, and log items only arrive when a turn ends.

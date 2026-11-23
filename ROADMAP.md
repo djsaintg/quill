@@ -4,7 +4,6 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 
 ## Next
 - [ ] Check that messages sent from the Claude app or claude.ai during `/rc` (Remote Control) show up in Quill as "you (remote)"
-- [ ] Document using Quill on a phone: SSH into your computer from a terminal app (e.g. Termux) and run `quill`
 - [ ] `/exit` while Claude is still busy: wait for the current answer before the wrap-up, so the close countdown can't start early
 - [ ] Test the Unreleased changes in a real chat (see HANDOFF.md), then release v0.5.0
 - [ ] Your sent messages in a wrapping box that grows to 3 rows, then scrolls like the speech bubble, so you can look back over what you've sent

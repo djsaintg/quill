@@ -1,6 +1,7 @@
 # 📜 Changelog
 
 ## Unreleased
+- **Bonus: Quill on your phone** ([docs/phone.md](docs/phone.md)): a Termux:Widget button SSHes into your computer and opens Quill (or Plume) in `tmux`, in the folder you choose; a KEYBOARD key brings the phone keyboard back. Tested on a Galaxy S25 Ultra
 - **Wrap-up on exit:** `/exit`, `/terminal` and Ctrl+Q first ask Claude to bring every changed project's docs up to date and commit/push where your own rules allow; the summary stays up for 30 s (Close now / Stay open, or just type). Esc stops the wrap-up, `/exit now` or Ctrl+Q twice skips it, and a chat where nothing was said closes straight away
 - **`config.md` rules:** `~/.config/quill/config.md` is a checklist of rules Claude follows in every chat; you (or your character) tick them on and off, reword them or add your own. Built in: *Wrap up* (on) and *Test repos* (now **off** by default, it was always on). `/rules` shows them
 - **Characters have their own voice:** Quill (he/him) is upbeat and practical, Plume (she/her) calm and thoughtful; `/character` mid-chat tells Claude about the switch with your next message. Only the tone changes, never how carefully the work is done

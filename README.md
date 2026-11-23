@@ -77,6 +77,9 @@ Quill runs Claude Code in **auto mode**, like a normal session: routine actions 
 | `/rc` / `/rc off` | Remote Control on/off |
 | `/notify on\|off` | desktop pop-ups |
 
+## 📱 Bonus: Quill on your phone
+Tap a home-screen widget on Android and Quill opens on your computer over SSH, inside `tmux`, right where you left off. Uses `Termux` + `Termux:Widget` (+ `Tailscale` if you like). Setup guide: [docs/phone.md](docs/phone.md).
+
 ## 🔐 Sudo
 Off by default. `/sudo` offers **Just this chat** or **Permanently**, then either **Ask me each time** (every root command is shown and waits for your OK) or **Allow whenever** (root commands run without asking). Each choice has a second "Are you sure?" step.
 
