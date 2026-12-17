@@ -40,7 +40,7 @@ Full list: CHANGELOG.md → *Unreleased*. In short:
 - ⚠️ **One edge case, not fixed:** `/exit` (or Ctrl+Q) *while Claude is still busy* on another answer. `send()` then queues the wrap-up note into the running turn, and `wrapped()` runs on the **next** `result`. If Claude Code answers the queued note as a separate turn, the first `result` (the old answer) starts the 30 s countdown, and Quill could close in the middle of the real wrap-up. Fix idea: in `close_after_wrap_up`, if `self.busy`, either wait for the current turn to end before sending the note, or tell the user "finishing this step first". Check how the installed Claude Code handles a mid-turn message (folded in vs its own turn) before choosing. Test 7 below should include this case.
 
 ## Decisions still open
-- After "approved": commit straight to `main` (what the repo has done so far) or a branch + PR, since it's public now? Then probably **v0.5.0**.
+- Commits still go straight to `main` (the 2026-12-16 redesign went in as 1833f6c that way). Still open: branch + PR from now on, since the repo is public? Then probably **v0.5.0**.
 - Whether this HANDOFF.md belongs in the public repo.
 - Test repos rule now off by default. On this machine that changes nothing, because `~/.claude/CLAUDE.md` has the same rule. Turn it on in `config.md` if Quill should say it too.
 
