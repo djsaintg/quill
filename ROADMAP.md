@@ -13,9 +13,11 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - [ ] **Ctrl+V pastes** into the message box. Copying already works with Ctrl+C (drag over Quill's or Plume's text), but pasting still needs Ctrl+Shift+V. Ctrl+V should paste from the desktop clipboard too
 
 ## Later / ideas
+- [ ] Bubble follow edge case: pressing End while a long reply is still rendering can leave you a few lines above the bottom until the next new answer (the reply grows after the jump). Fix idea: remember "you're at the bottom" from your own scrolling instead of measuring it at each update
+- [ ] More poses: a stretch after waking up, a little dance when a big job finishes
 - [ ] A floating Quill/Plume bubble on Android that talks to Claude Code on your computer
 - [ ] More colour schemes and characters
-- [ ] Character voices editable in `config.md` too (today only the rules are)
+- [ ] Character voices (and their greeted / not-greeted moods) editable in `config.md` too (today only the rules are)
 - [ ] F2 history that updates live while it's open
 - [ ] macOS support (sudo, window closing and pop-ups use Linux tools today)
 - [ ] Other AI back ends besides Claude Code

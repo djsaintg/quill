@@ -7,7 +7,7 @@ import unittest
 from quill import settings, sessions
 from quill.characters import persona_note
 from quill.engine import resume_request, strip_resume
-from quill.sprites import CHARACTERS, FACES, check, sprite
+from quill.sprites import CHARACTERS, FACE_X, FACE_Y, FACES, H, W, check, fit_scale, size_at, sprite
 
 def read(path):
     with open(path) as f:
@@ -54,6 +54,14 @@ class Persona(unittest.TestCase):
         self.assertIn("you are Plume (she/her)", p)
         self.assertIn("You are not Quill", p)
         self.assertNotIn("]\n\n", q + p)  # would break strip_quill_note
+
+    def test_mood_follows_manners_but_never_the_work(self):
+        q, p = persona_note("quill"), persona_note("plume")
+        for note, name in ((q, "Quill"), (p, "Plume")):
+            self.assertIn(f"Mood: {name} notices manners", note)
+            self.assertIn("never a refusal", note)
+        self.assertIn("salty", q)
+        self.assertIn("sassy and blunt", p)
 
 
 class QuillNotes(unittest.TestCase):
@@ -117,13 +125,37 @@ class Faces(unittest.TestCase):
                 check(sprite(who, name, "oops"))
 
     def test_loading_eyes_go_round(self):
-        eyes = [tuple(FACES[f"load{g}1"][1:3]) for g in range(4)]
-        self.assertEqual(len(set(eyes)), 4)  # four different frames
+        eyes = [tuple(FACES[f"load{p}1"][0:3]) for p in range(8)]
+        self.assertEqual(len(set(eyes)), 8)  # a stop at every pixel of the ring
         for f in eyes:
-            self.assertEqual("".join(f).count("a"), 6)  # 3 of 4 pixels lit, in each eye
+            self.assertEqual("".join(f).count("a"), 2)  # one small bright pupil per eye
+        self.assertEqual([FACES[f"load0{n}"][4].count("a") for n in range(1, 5)], [1, 2, 3, 4])
 
     def test_plume_has_no_lashes_through_her_x_eyes(self):
-        self.assertEqual(sprite("plume", "oops")[7][4:12], "atattata")
+        self.assertEqual(sprite("plume", "oops")[FACE_Y][FACE_X:FACE_X + 8], "atattata")
+
+    def test_plume_blush_never_touches_her_mouth(self):
+        for name in FACES:
+            face = sprite("plume", name)[FACE_Y:FACE_Y + 5]
+            for col, near in ((FACE_X, (0, 1)), (FACE_X + 7, (6, 7))):
+                if face[3][col] == "h":
+                    self.assertFalse(any(face[r][FACE_X + c] == "r" for r in (3, 4) for c in near), name)
+
+    def test_every_pose_fits_the_canvas(self):
+        for who in CHARACTERS:
+            for name in FACES:
+                for tick in range(0, 40, 3):
+                    art = sprite(who, name, "idle", tick)
+                    self.assertEqual((len(art), len(art[0])), (H, W), (who, name))
+
+    def test_size_grows_with_the_window(self):
+        self.assertEqual(fit_scale(80, 14), 1)     # a normal terminal
+        self.assertEqual(fit_scale(90, 30), 2)     # a roomy terminal
+        self.assertEqual(fit_scale(118, 50), 3)    # half a 1080p screen
+        self.assertEqual(fit_scale(237, 50), 4)    # full screen
+        self.assertEqual(fit_scale(400, 20), 1)    # wide but short: the height decides
+        cols, rows = size_at(4)
+        self.assertLessEqual(rows, 50)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ from textual.screen import ModalScreen, Screen
 from textual.widgets import Button, Markdown, Static, TextArea
 
 from . import themes
-from .sprites import PALETTE, sprite
+from .sprites import PALETTE, fit_scale, sprite
 
 BG = "#1a1c2c"
 NEW_LINE_KEYS = ("shift+enter", "alt+enter", "ctrl+j")
@@ -20,6 +20,8 @@ def render_sprite(rows_in, scale=2, pal=None, bg=BG):
     pal = pal or PALETTE
     rows = [r for r in rows_in for _ in range(scale)]
     rows = ["".join(ch * scale for ch in r) for r in rows]
+    if len(rows) % 2:
+        rows.append("." * len(rows[0]))
     out = Text(no_wrap=True)
     for top, bot in zip(rows[0::2], rows[1::2]):
         for t, b in zip(top, bot):
@@ -121,12 +123,12 @@ class Chooser(Screen):
     def animate(self):
         """Both float gently (out of step with each other) and blink now and then."""
         self.tick += 1
-        scale = 2 if self.app.size.height >= 34 else 1
+        size = self.app.size
+        scale = fit_scale(size.width // 2 - 4, size.height - 10, keep=10, share=1.0)
         for i, (who, theme) in enumerate(self.SIDES):
             blink = (self.tick + 9 * i) % 23 == 0
-            art = sprite(who, "blink" if blink else "idle", "idle")
-            if who == "quill":
-                art = ["." * 16] * 2 + art  # same height as Plume
+            wave = (self.tick + 20 * i) % 60 < 8  # now and then, a little wave
+            art = sprite(who, "blink" if blink else ("happy" if wave else "idle"), "idle", self.tick)
             spr = self.query_one(f"#spr-{who}", Static)
             spr.update(render_sprite(art, scale, themes.palette(theme), themes.THEMES[theme]["bg"]))
             spr.styles.margin = (1 if (self.tick // 3 + i) % 2 else 0, 0, 0, 0)

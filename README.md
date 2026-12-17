@@ -19,7 +19,8 @@
 - 💬 **Speech-bubble chat**: Claude's replies stream into Quill's bubble as Markdown
 - 🗂️ **Pick up where you left off**: Quill's greeting lists your recent projects with the **next item on each roadmap**; continue the last chat or start fresh (the next item is put in your message box)
 - 📝 **Multi-line input**: the message box wraps and grows; paste multi-line text freely
-- 🎭 **Live moods**: loading-square eyes while it thinks, a talking mouth, eyes darting while it works, ✗ eyes when something fails, a blinking red antenna when it needs you
+- 🎭 **Live moods, with arms and legs**: loading-ring eyes while it thinks, a talking mouth, typing while it works, whistling (Quill) or reading (Plume) through a long step, a shrug and ✗ eyes when something fails, a hand up and a blinking antenna when it needs you, hearts for a thank-you, and a bit of sass if you skip the hello
+- 📐 **Grows with the window**: the robot scales up in whole pixels to fill its side of the screen
 - ✅ **Permission buttons**: Yes / Yes, don't ask again / No, or type what to do instead
 - ❓ **Questions as buttons**: Claude's multiple-choice questions become clickable options
 - 📜 **History**: F2 shows the whole chat so far

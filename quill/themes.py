@@ -27,7 +27,8 @@ THEMES = {
             "m": "#565f89",
             "t": "#3d2c6e",  # screen: deep purple
             "a": "#d4bfff",  # eyes: lavender glow
-            "r": "#f7768e",  # cheeks, smile
+            "r": "#f7768e",  # lipstick
+            "h": "#a8507e",  # blush: dustier than the lipstick
             "y": "#e0af68", "o": "#ff9e64", "l": "#9ece6a", "g": "#73daca",
             "w": "#e6e1ff", "p": "#9d7cd8",
             "b": "#9d7cd8", "c": "#bb9af7", "n": "#7a5cb8",  # the blues, now purples

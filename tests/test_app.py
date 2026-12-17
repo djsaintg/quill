@@ -102,6 +102,8 @@ class AppTest(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("Test repos: ", note)  # off unless you turn it on
             await self.type(pilot, app, "slow fail please")
             await self.until(pilot, lambda: app.busy)
+            await self.until(pilot, lambda: app.last_frame and app.last_frame[0] == "love")  # "please"
+            app.flash_until = 0  # skip the rest of the hearts
             await self.until(pilot, lambda: (app.last_frame or ("",))[0].startswith("load"))
             await self.until(pilot, lambda: app.last_frame and app.last_frame[0] == "oops")
             await self.until(pilot, lambda: not app.busy)
@@ -203,6 +205,8 @@ class AppTest(unittest.IsolatedAsyncioTestCase):
                 app.show_reply()
                 await pilot.pause(0.25)
             self.assertEqual(bubble.scroll_y, 5)
+            await self.until(pilot, lambda: not app.dirty and not app.flushing)  # let "more" land first
+            await pilot.pause(0.2)
             bubble.scroll_end(animate=False)
             await pilot.pause(0.2)
             app.add_text("\n\n" + "\n\n".join(f"tail {i}" for i in range(10)))

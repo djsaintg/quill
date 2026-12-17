@@ -5,10 +5,8 @@ CSS = """
     #title { height: 1; background: $q-panel; color: $q-title; padding: 0 1; text-style: bold; }
     #stage { height: 1fr; padding: 1 1 0 1; }
     #stage.small { padding: 0 1; }
-    #quill { width: 34; height: auto; }
-    #stage.small #quill { width: 17; height: auto; }
-    #stage.small #tail { margin-top: 1; }
-    #tail { width: 1; margin-top: 3; color: $q-accent; }
+    #quill { width: 18; height: auto; }  /* width and the tail's height follow the window: app.on_resize */
+    #tail { width: 1; margin-top: 5; color: $q-accent; }
     #bubble { border: round $q-accent; background: $q-bg; padding: 0;
               height: auto; max-height: 100%; scrollbar-size-vertical: 1; }
     #bubble Markdown { background: $q-panel; margin: 0; padding: 0 1; height: auto; }

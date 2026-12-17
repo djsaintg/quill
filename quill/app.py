@@ -30,7 +30,7 @@ from .face import FaceMixin
 from .projects import ProjectsMixin
 from .remote import RemoteMixin
 from .reply import ReplyMixin
-from .sprites import CHARACTERS
+from .sprites import CHARACTERS, MOUTH_ROW, fit_scale, size_at
 from .style import CSS
 from .sudo_ui import SudoMixin
 from .texts import GREETING
@@ -82,6 +82,7 @@ class QuillApp(FaceMixin, ReplyMixin, AskMixin, CommandsMixin, CharacterMixin, R
         self.dirty = False
         self.flushing = False
         self.scale = 2
+        self.sized = False
         self.override = None
         self.show_top = False
         self.last_delta = 0.0
@@ -89,7 +90,11 @@ class QuillApp(FaceMixin, ReplyMixin, AskMixin, CommandsMixin, CharacterMixin, R
         self.mood_until = 0.0
         self.flash_face, self.flash_until = None, 0.0  # a quick reaction, even mid-work
         self.tick = 0
-        self.last_frame = None
+        self.last_frame = None  # (face, bulb) on show
+        self.last_art = None
+        self.tool_since = 0.0  # when the step now running started
+        self.last_seen = time.monotonic()  # your last message (for dozing off)
+        self.greeted = False  # has a first message come in yet (for a bit of attitude)
         self.pending = None  # the control_request we're waiting on you for
         self.q_index = 0
         self.q_answers = {}
@@ -161,11 +166,17 @@ class QuillApp(FaceMixin, ReplyMixin, AskMixin, CommandsMixin, CharacterMixin, R
             self.offer_picker(first=True)
 
     def on_resize(self, event):
-        # Big Quill needs ~32 rows and 90 columns; otherwise draw him at half size.
-        scale = 2 if (event.size.height >= 32 and event.size.width >= 90) else 1
-        if scale != self.scale:
+        # Grow with the window, in whole pixels: up to half the width (the bubble keeps at
+        # least ~54 columns), and the height left over after the title, status, your last
+        # message, the input and the hints.
+        scale = fit_scale(event.size.width, event.size.height - 10)
+        if scale != self.scale or not self.sized:
+            self.sized = True
             self.scale = scale
+            cols, _ = size_at(scale)
             self.query_one("#stage").set_class(scale == 1, "small")
+            self.query_one("#quill").styles.width = cols + 1
+            self.query_one("#tail").styles.margin = (MOUTH_ROW * scale // 2, 0, 0, 0)
             self.last_frame = None
 
     def set_title(self):
@@ -387,7 +398,8 @@ class QuillApp(FaceMixin, ReplyMixin, AskMixin, CommandsMixin, CharacterMixin, R
                 self.feel("oops", 4)
                 self.status("Stopped")
             else:
-                self.feel("happy", 1.5)
+                long_job = time.monotonic() - self.turn_t0 > 30
+                self.feel("proud" if long_job else "happy", 2.5 if long_job else 1.5)
                 self.status("Done")
                 if time.monotonic() - self.turn_t0 > 30 and not self.wrapping:
                     first = next((l for l in self.turn_text.splitlines() if l.strip()), "")
@@ -433,6 +445,7 @@ class QuillApp(FaceMixin, ReplyMixin, AskMixin, CommandsMixin, CharacterMixin, R
         event.box.clear()
         if not text:
             return
+        self.last_seen = time.monotonic()
         if self.closing_at is not None:
             self.stay_open()  # typing after the wrap-up = you're not done yet
         if self.dialog and self.dialog["kind"] == "name":
@@ -478,6 +491,7 @@ class QuillApp(FaceMixin, ReplyMixin, AskMixin, CommandsMixin, CharacterMixin, R
             return
         if await self.run_command(text):
             return
+        self.react_to(text)
         await self.send(text)
 
     async def send(self, text, shown=None):
@@ -533,6 +547,7 @@ class QuillApp(FaceMixin, ReplyMixin, AskMixin, CommandsMixin, CharacterMixin, R
             if self.pending:
                 await self.finish_pending({"behavior": "deny", "message": "The user stopped you."})
             self.stopping = True
+            self.flash("surprised", 1.0)  # whoa, stopping
             await self.engine.interrupt()
             self.status("Stopping…")
 
