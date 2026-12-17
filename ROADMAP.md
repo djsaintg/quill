@@ -12,6 +12,13 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - [ ] Paste images into the message box
 - [ ] **Ctrl+V pastes** into the message box. Copying already works with Ctrl+C (drag over Quill's or Plume's text), but pasting still needs Ctrl+Shift+V. Ctrl+V should paste from the desktop clipboard too
 
+## Sprite fixes (noted 2026-12-17)
+- [ ] **Fingers on the hands** (Quill and Plume): with a hand to the chin while thinking, the hand blends into the chin and shirt because the colours are so close. Give hands simple 8-bit fingers (a pixel or two, maybe a darker outline or knuckle shade) so the pose reads clearly. Check the other hand poses too (wave, clasped, hands on hips)
+- [ ] **Quill's foot tap** (thinking / whistle / huff): the whole leg bends at the knee, so it looks like stomping. Keep the leg and heel still and only lift the toe pixel(s) up and down
+- [ ] **Quill's whistle face**: the left eye and the "o" mouth run together into one blob. Move the mouth down/off to the side, or shrink it, so there's at least a pixel of face between eye and mouth
+- Plume: nothing noticed yet
+- Where: all in `quill/sprites.py`: `ARMS` (`_arm(... hand=...)`, chin pose ~line 228), `LEGS` + `_legs()` (`tap*`, ~line 298), `FACES["whistle"]` (~line 170)
+
 ## Later / ideas
 - [ ] Bubble follow edge case: pressing End while a long reply is still rendering can leave you a few lines above the bottom until the next new answer (the reply grows after the jump). Fix idea: remember "you're at the bottom" from your own scrolling instead of measuring it at each update
 - [ ] More poses: a stretch after waking up, a little dance when a big job finishes
