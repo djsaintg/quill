@@ -12,6 +12,9 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - [ ] Paste images into the message box
 - [ ] **Ctrl+V pastes** into the message box. Copying already works with Ctrl+C (drag over Quill's or Plume's text), but pasting still needs Ctrl+Shift+V. Ctrl+V should paste from the desktop clipboard too
 
+## Performance (noted 2026-12-19)
+- [ ] **Lower Quill's CPU use while it runs.** On tecra (i7-6600U) the `python -m quill` process sat at ~22–34% CPU during a normal chat (`top`, 2026-12-19), enough to keep the fan up and spoil idle measurements for Tecra Fedora. Look into: redrawing only when something changes (no fixed-rate full redraws when idle), a lower frame rate or a pause for idle animation, an idle state when the window isn't focused, and profiling (`py-spy top --pid <pid>`) to find the hot loop
+
 ## Sprite fixes (noted 2026-12-17)
 - [ ] **Fingers on the hands** (Quill and Plume): with a hand to the chin while thinking, the hand blends into the chin and shirt because the colours are so close. Give hands simple 8-bit fingers (a pixel or two, maybe a darker outline or knuckle shade) so the pose reads clearly. Check the other hand poses too (wave, clasped, hands on hips)
 - [ ] **Quill's foot tap** (thinking / whistle / huff): the whole leg bends at the knee, so it looks like stomping. Keep the leg and heel still and only lift the toe pixel(s) up and down
