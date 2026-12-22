@@ -23,6 +23,7 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - Where: all in `quill/sprites.py`: `ARMS` (`_arm(... hand=...)`, chin pose ~line 228), `LEGS` + `_legs()` (`tap*`, ~line 298), `FACES["whistle"]` (~line 170)
 
 ## Later / ideas
+- [ ] **Bubble won't scroll with the mouse wheel on dalaran** (2026-12-22, Plume in Konsole, temporary mouse): long replies get cut off. Matrix Terminal was wrapping the window; its auto-start is now off, retest in a plain Konsole. A Textual test app scrolled fine inside Matrix (simulated), and so did Quill's bubble (headless). If it still fails: suspect the temp mouse, and add **Page Up/Down** for the bubble anyway (today the keys go to the input box). Drag-select also doesn't work (mouse capture); Shift+drag in Konsole should
 - [ ] Bubble follow edge case: pressing End while a long reply is still rendering can leave you a few lines above the bottom until the next new answer (the reply grows after the jump). Fix idea: remember "you're at the bottom" from your own scrolling instead of measuring it at each update
 - [ ] More poses: a stretch after waking up, a little dance when a big job finishes
 - [ ] A floating Quill/Plume bubble on Android that talks to Claude Code on your computer
