@@ -214,6 +214,27 @@ class AppTest(unittest.IsolatedAsyncioTestCase):
             await self.until(pilot, lambda: bubble.scroll_y == bubble.max_scroll_y and "tail 9" in app.turn_text)
             app.busy = False
 
+    async def test_long_code_block_wraps_inside_the_bubble(self):
+        from textual.widgets import Label
+        from textual.widgets._markdown import MarkdownFence
+        app = QuillApp([])
+        async with app.run_test(size=(100, 40)) as pilot:
+            await self.until(pilot, lambda: app.engine_ready.is_set())
+            await app.action_stop()
+            cmd = "sudo nmcli con modify " + " ".join(f"word{i}" for i in range(60)) + " x" * 3 + " " + "z" * 150
+            app.new_turn()
+            app.busy = True
+            app.add_text(f"Run this:\n\n```\n{cmd}\n```", new_block=True)
+            app.show_reply()
+            await self.until(pilot, lambda: app.query(MarkdownFence))
+            await pilot.pause(0.3)
+            fence = app.query(MarkdownFence).first()
+            label = fence.query_one(Label)
+            self.assertLessEqual(label.outer_size.width, fence.size.width)  # fits, nothing hidden off to the side
+            self.assertGreater(label.size.height, 3)                       # wrapped onto several lines
+            self.assertEqual(fence.max_scroll_x, 0)
+            app.busy = False
+
 
 if __name__ == "__main__":
     unittest.main()

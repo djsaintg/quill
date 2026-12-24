@@ -1,6 +1,7 @@
 # 📜 Changelog
 
 ## Unreleased
+- **Code blocks wrap:** long commands in a code box now wrap inside the bubble instead of being cut off at its edge (Textual scrolled them sideways with the scrollbar hidden). Drag-select + Ctrl+C still copies the command as one line
 - **Grows with the window:** Quill and Plume scale up in whole pixels to fill their side of the screen (up to half the width, the bubble always keeps ~54 columns), so a big window no longer leaves an empty strip beside a tiny robot. The bubble's tail follows their mouth at every size, and the first-start chooser scales too
 - **New bodies:** a smaller CRT head on a longer body, with **arms and legs** that pose with the mood: a wave when you say hi or they're happy, a hand up when they have a question, a shrug when something fails, a hand to the chin while thinking, typing while working, hands on hips when proud. Arms and legs are two pixels thick with three-pixel feet, so they match the head and body instead of looking like a stick figure
 - **New faces:** sass (raised brow + side-eye; Plume crosses her arms and pops a hip on one leg), huff (Quill's mock grumble, hands on hips, tapping a foot), love (heart eyes, clasped hands, floating hearts for please / thank you), surprised (Esc), proud (after a long job), wink (character switch), sleepy (zzz after 10 quiet minutes), and an idle glance around every half minute

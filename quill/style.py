@@ -14,6 +14,10 @@ CSS = """
     .step { background: $q-panel; color: $q-muted; padding: 0 1; height: 1;
              text-wrap: nowrap; text-overflow: ellipsis; }
     #turn Markdown.after { padding: 1 1 0 1; }
+    /* Code blocks wrap instead of scrolling sideways (Textual hides that scrollbar, so long
+       commands were cut off at the bubble's edge). fold breaks words longer than a line. */
+    MarkdownFence { overflow: hidden hidden; }
+    MarkdownFence > Label { width: 1fr; text-wrap: wrap; text-overflow: fold; }
     .step.run { color: $q-accent; }
     .step.err { color: $error; }
     #status { height: 1; color: $q-muted; padding: 0 2; }
