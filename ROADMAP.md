@@ -32,3 +32,8 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - [ ] F2 history that updates live while it's open
 - [ ] macOS support (sudo, window closing and pop-ups use Linux tools today)
 - [ ] Other AI back ends besides Claude Code
+
+- **Idea (David, 2026-12-25):** the built-in default of the Wrap up rule (`quill/settings.py`) could gain the Lessons
+  Learned + project-map step that David's own `config.md` rule now has (add new lessons, `map.sh status` + graphify
+  `--update` refresh, report rows + token cost). `/exit` already uses whatever config.md says, so this only matters
+  for fresh installs; keep it optional/generic for other users (they won't have the map).
