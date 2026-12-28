@@ -10,6 +10,12 @@ Where things stand for the next chat. The work below was committed and pushed to
 - Preview without the app: a PNG contact-sheet script was used (`/tmp/plume-book/render.py <repo> out.png who:face:tick ...`, needs system PIL; not in the repo).
 - **To test:** `plume`, ask for something slow ("run `sleep 12`"): book + page turn after ~4 s. `quill` + same: whistle face, toe tap. Thinking (hand on chin), "hi" (wave), "run `false`" (shrug), a long job (proud, hands on hips).
 
+## 2026-12-24: `/exit` crash in Konsole (fixed; tested by David 2026-12-27, committed)
+- **Bug:** on dalaran (Konsole 26.12), `/exit` left the window open with "Warning: Program '/bin/bash' crashed." Cause: `bin/quill` closed the window with `kill -HUP` on the window's shell, and Konsole reports any shell killed by a signal as a crash and keeps the tab. Konsole has no D-Bus "close tab", and `sendText` is blocked ("Security sensitive DBus API is disabled").
+- **Fix:** `bin/quill-shell.sh` defines `quill`/`plume` shell functions that run the launcher with `QUILL_HOOK=1` and `exit 0` on code 77. The launcher returns 77 instead of sending HUP only when the hook is set **and** the window's shell is its direct parent; otherwise HUP as before. `install.sh` links it into `~/.bashrc.d/` or adds a source line to `~/.bashrc`/`~/.zshrc`.
+- Installed on dalaran (line at the end of `~/.bashrc`). **tecra:** run `./install.sh` there after the next sync.
+- **Tested OK (2026-12-27).** Was: open a new Konsole window, `quill`, then `/exit` (and `/exit now`, Ctrl+Q twice): the window should close with no warning. `/terminal` should still leave you at a prompt. Then commit once David approves.
+
 ## What was built this chat
 Full list: CHANGELOG.md → *Unreleased*. In short:
 

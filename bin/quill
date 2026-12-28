@@ -2,6 +2,8 @@
 # Start Quill (or Plume, when run as `plume`) in the current folder.
 # Any flags go straight to Claude Code (e.g. quill -c).
 #   /exit or Ctrl+Q  -> Quill exits with 77 -> this closes the terminal window too
+#                       (with the shell hook, bin/quill-shell.sh, the shell just exits;
+#                        without it, the window's shell gets a hang-up signal)
 #   /terminal        -> Quill exits with 3  -> you're back at a normal prompt
 #
 # Everything is inside main(), which bash reads in full before running it, so editing
@@ -58,10 +60,16 @@ except Exception:
     window_shell || echo "none"
     return 0
   fi
+  # Started through the shell hook (bin/quill-shell.sh)? Then that shell can `exit` itself.
+  local hook=${QUILL_HOOK:-}
+  unset QUILL_HOOK
   PYTHONPATH="$DIR" "$DIR/.venv/bin/python" -m quill "$@"
   code=$?
   if [[ $code -eq 77 ]]; then
     if [[ -t 0 && -z "${CLAUDECODE:-}" ]] && target=$(window_shell); then
+      # The hook's shell is the window's own shell: let it exit normally (a clean close;
+      # Konsole shows "Program '/bin/bash' crashed." when the shell dies from a signal).
+      [[ -n "$hook" && "$target" == "$PPID" ]] && return 77
       kill -HUP "$target"
     fi
     return 0

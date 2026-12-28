@@ -42,7 +42,7 @@ uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 ./install.sh            # adds the `quill` and `plume` commands
 ./install.sh --alias    # optional: `claude` opens Quill (plain Claude Code = `command claude`)
 ```
-`--alias` edits `~/.bashrc` and `~/.zshrc`; fish users run `alias --save claude=quill`.
+`install.sh` also adds a small shell hook (`bin/quill-shell.sh`, via `~/.bashrc.d/` or a line in `~/.bashrc` / `~/.zshrc`) so `/exit` closes the window with a plain `exit` (Konsole shows "bash crashed" otherwise). `--alias` edits `~/.bashrc` and `~/.zshrc`; fish users run `alias --save claude=quill`.
 
 ## 🎮 Use
 Type `quill` (or `plume`) in any terminal, from any folder; each command opens its own character (`claude` stays plain Claude Code). Pick a project from the greeting, and Quill moves there.
