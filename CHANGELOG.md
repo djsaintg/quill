@@ -1,6 +1,8 @@
 # 📜 Changelog
 
 ## Unreleased
+- **Plume's book, redrawn:** she now holds a half-open book in a V (teal cover, cream pages; teal because aurora turns blue into her skirt's purple): one hand cups the spine from below, the other rests on the outer edge of the far page and lifts its corner to turn it. The old flat strip of white made it look like her hands were on her hips
+- **Sprite fixes:** white fingertips on the chin, hip, wave, hands-up and shrug poses so hands stand out from the head and shirt; Quill whistles through a tiny one-pixel "o" that no longer runs into his eye; Quill's foot tap only lifts the toe instead of bending the whole leg
 - **Code blocks wrap:** long commands in a code box now wrap inside the bubble instead of being cut off at its edge (Textual scrolled them sideways with the scrollbar hidden). Drag-select + Ctrl+C still copies the command as one line
 - **Grows with the window:** Quill and Plume scale up in whole pixels to fill their side of the screen (up to half the width, the bubble always keeps ~54 columns), so a big window no longer leaves an empty strip beside a tiny robot. The bubble's tail follows their mouth at every size, and the first-start chooser scales too
 - **New bodies:** a smaller CRT head on a longer body, with **arms and legs** that pose with the mood: a wave when you say hi or they're happy, a hand up when they have a question, a shrug when something fails, a hand to the chin while thinking, typing while working, hands on hips when proud. Arms and legs are two pixels thick with three-pixel feet, so they match the head and body instead of looking like a stick figure

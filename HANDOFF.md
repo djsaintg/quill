@@ -3,6 +3,13 @@
 Where things stand for the next chat. The work below was committed and pushed to `main` as 1480184 (2026-11-20). The hand tests and the v0.5.0 release are still to do.
 (This repo is public: decide whether this file stays in it.)
 
+## 2026-12-27: Plume's book + sprite fixes (tested live + approved by David, committed)
+- All in `quill/sprites.py`. **Book:** `BOOK` is now an 8x4 V (teal `g` cover tips: aurora maps `b` to the skirt's exact purple; cream `w`/`y` pages, spine at the bottom) stamped at (5, 14); arms `spine` (cups the spine from below) and `page`/`turn` (right hand on the far page edge, lifts it); `pose_for` returns `"spine", "page*"`, and `sprite()` picks `turn` + `TURN_PAGE` on the same tick as the turning frame. Cream pages because the hands (`s`) vanished against grey page shading.
+- **Fingers:** `FINGERS` dict, one white fingertip pixel per pose (chin, hip, wave1/2, up, shrug), mirrored with the arm. Left off clasp (lands on Quill's tie) and the page hand (white on white).
+- **Whistle** eyes moved up a row (row 1); the mouth is one pixel (row 4, col 5), David's pick after the first live test. Preview colours per theme: `/tmp/plume-book/render2.py` (who:face:tick:theme). **Foot tap** (`_legs`, `tap*`): leg and heel stay, only the outer toe pixel lifts.
+- Preview without the app: a PNG contact-sheet script was used (`/tmp/plume-book/render.py <repo> out.png who:face:tick ...`, needs system PIL; not in the repo).
+- **To test:** `plume`, ask for something slow ("run `sleep 12`"): book + page turn after ~4 s. `quill` + same: whistle face, toe tap. Thinking (hand on chin), "hi" (wave), "run `false`" (shrug), a long job (proud, hands on hips).
+
 ## What was built this chat
 Full list: CHANGELOG.md → *Unreleased*. In short:
 

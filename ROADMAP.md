@@ -15,11 +15,11 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 ## Performance (noted 2026-12-19)
 - [ ] **Lower Quill's CPU use while it runs.** On tecra (i7-6600U) the `python -m quill` process sat at ~22–34% CPU during a normal chat (`top`, 2026-12-19), enough to keep the fan up and spoil idle measurements for Tecra Fedora. Look into: redrawing only when something changes (no fixed-rate full redraws when idle), a lower frame rate or a pause for idle animation, an idle state when the window isn't focused, and profiling (`py-spy top --pid <pid>`) to find the hot loop
 
-## Sprite fixes (noted 2026-12-17)
-- [ ] **Fingers on the hands** (Quill and Plume): with a hand to the chin while thinking, the hand blends into the chin and shirt because the colours are so close. Give hands simple 8-bit fingers (a pixel or two, maybe a darker outline or knuckle shade) so the pose reads clearly. Check the other hand poses too (wave, clasped, hands on hips)
-- [ ] **Quill's foot tap** (thinking / whistle / huff): the whole leg bends at the knee, so it looks like stomping. Keep the leg and heel still and only lift the toe pixel(s) up and down
-- [ ] **Quill's whistle face**: the left eye and the "o" mouth run together into one blob. Move the mouth down/off to the side, or shrink it, so there's at least a pixel of face between eye and mouth
-- Plume: nothing noticed yet
+## Sprite fixes (noted 2026-12-17; fixed 2026-12-27, tested live and approved by David)
+- [x] **Fingers on the hands** (Quill and Plume): with a hand to the chin while thinking, the hand blends into the chin and shirt because the colours are so close. Give hands simple 8-bit fingers (a pixel or two, maybe a darker outline or knuckle shade) so the pose reads clearly. Check the other hand poses too (wave, clasped, hands on hips)
+- [x] **Quill's foot tap** (thinking / whistle / huff): the whole leg bends at the knee, so it looks like stomping. Keep the leg and heel still and only lift the toe pixel(s) up and down
+- [x] **Quill's whistle face**: the left eye and the "o" mouth run together into one blob. Move the mouth down/off to the side, or shrink it, so there's at least a pixel of face between eye and mouth
+- [x] **Plume's reading book** (David, 2026-12-27): the flat book looked like hands on her waist. Now a half-open V book, one hand on the spine, the other on the page edge (turns the corner)
 - Where: all in `quill/sprites.py`: `ARMS` (`_arm(... hand=...)`, chin pose ~line 228), `LEGS` + `_legs()` (`tap*`, ~line 298), `FACES["whistle"]` (~line 170)
 
 ## Later / ideas
@@ -32,6 +32,13 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - [ ] F2 history that updates live while it's open
 - [ ] macOS support (sudo, window closing and pop-ups use Linux tools today)
 - [ ] Other AI back ends besides Claude Code
+- [ ] **Desktop buddy mode** (David, 2026-12-27; the original Clippy-style idea): when activated, Quill/Plume drop the
+      terminal window and stand free on the desktop. Everything but the character, the bubbles and the input goes
+      transparent; both bubbles keep their outlines and scroll bars. The header shrinks to a small tag on top of
+      Quill's bubble (clear background; the purple bar still shows when `/sudo` is on). The status line, "you:" line and
+      key hints stay stuck to David's bubble. Ways to build it: a frameless, transparent Konsole profile (quick, but
+      the text stays one rectangle) or a transparent Qt window that draws the robot + bubbles and lets clicks through
+      everywhere else (the real thing; KWin on Wayland). Parked in `IDEAS.md`; after v0.5.0
 
 - **Idea (David, 2026-12-25):** the built-in default of the Wrap up rule (`quill/settings.py`) could gain the Lessons
   Learned + project-map step that David's own `config.md` rule now has (add new lessons, `map.sh status` + graphify

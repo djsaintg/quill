@@ -167,7 +167,7 @@ FACES = {
     "sleepy":  ["tttttttt", "tttttttt", "taattaat", "tttttttt", "tttaattt"],
     "wink":    ["tttttttt", "taattttt", "taattaat", "tttttttt", "taaaaaat"],
     "proud":   ["tttttttt", "tattttat", "atattata", "tttttttt", "taaaaaat"],  # ^ ^ eyes
-    "whistle": ["tttttttt", "tttttttt", "taattaat", "ttttaaat", "ttttatat"],  # eyes shut, pursed o
+    "whistle": ["tttttttt", "taattaat", "tttttttt", "tttttttt", "tttttatt"],  # eyes shut, tiny o
     "read1":   ["tttttttt", "tttttttt", "aattaatt", "tttttttt", "tttaattt"],  # eyes down, left
     "read2":   ["tttttttt", "tttttttt", "ttaattaa", "tttttttt", "tttaattt"],  # eyes down, right
     "lookL":   ["tttttttt", "aattaatt", "aattaatt", "tttttttt", "tttaattt"],  # idle glance
@@ -223,20 +223,41 @@ ARMS = {
     "shrug": _arm((4, 13), (3, 14), (2, 14), (2, 13), hand=(1, 12)),
     "type1": _arm((4, 13), (4, 14), (4, 15), hand=(5, 16)),
     "type2": _arm((4, 13), (4, 14), hand=(5, 15)),
-    "book":  _arm((4, 13), (4, 14), hand=(5, 15)),
+    # reading: one hand cups the book's spine from below, the other rests on the
+    # outer edge of the far page, and lifts its corner to turn it
+    "spine": _arm((4, 13), (4, 14), (4, 15), (4, 16), (5, 17), (7, 18), hand=(9, 18)),
+    "page":  _arm((4, 13), (3, 14), (3, 15), hand=(5, 15)),
+    "turn":  _arm((4, 13), (3, 14), (3, 15), hand=(5, 14)),
     # hand on the chin: down, then the forearm comes back up across the body
     "chin":  _arm((4, 13), (4, 14), (5, 15), (6, 15), (7, 14), (7, 13), hand=(8, 12)),
     # hands clasped in front: the forearms run two rows tall to meet in the middle
     "clasp": _arm((4, 13), (4, 14), (5, 15), (6, 15), (6, 16), (7, 16), (8, 16), (7, 15),
                   hand=(8, 15)),
 }
+# Fingertips: one white pixel past the hand, pointing where the hand points, so
+# hands read as hands against the grey head and the dark shirt (left-of-picture
+# coordinates, mirrored with the arm).
+FINGERS = {
+    "chin":  [(8, 11, "w")],           # curled up onto the chin
+    "hip":   [(6, 16, "w")],           # resting along the hip
+    "wave1": [(2, 8, "w")],
+    "wave2": [(0, 8, "w")],
+    "up":    [(2, 7, "w")],
+    "shrug": [(0, 11, "w")],           # palm up
+}
 # Crossed arms aren't a mirror pair: one forearm lies over the other.
 CROSS = ([p for y in (13, 14, 15) for p in _two(4, y)]               # left upper arm
          + [(x, 15, "m") for x in range(5, 13)] + [(13, 15, "s")]     # its forearm, underneath
          + [p for y in (13, 14, 15, 16) for p in _two(14, y)]         # right upper arm
          + [(x, 16, "m") for x in range(5, 13)] + _two(5, 16, "s"))   # its forearm, on top
-BOOK = [["wwwmmwww", "wssmmssw", "rrrrrrrr"],
-        ["wwwmmw..", "wssmmsww", "rrrrrrrr"]]  # second frame: turning a page
+# A half-open book, held in a shallow V: teal cover edges outside (aurora maps
+# blue to her skirt's purple, teal stays clear in both themes), cream pages
+# inside (so the grey hands stand out), dipping to the spine at the bottom.
+# Only the cover tips reach the top row, so the pages stay clear of her pearls.
+# 8 x 4, stamped at (5, 14).
+BOOK = [["g......g", "gwy..ywg", ".gwyywg.", "..gggg.."],
+        ["g.......", "gwy..yw.", ".gwyywg.", "..gggg.."]]  # turning: the far corner lifts
+TURN_PAGE = [(11, 14, "w"), (12, 13, "w"), (12, 14, "g")]  # the lifted corner
 
 # Legs: the leg on the left of the picture, as (x, y, colour); mirrored for the other.
 # Both are two pixels thick with a three-pixel foot, so they match the arms.
@@ -276,7 +297,7 @@ def pose_for(who, face):
     if face.startswith("load") or face.startswith("think"):
         return "down", "chin", "stand", None
     if face.startswith("read"):
-        return "book", "book", "stand", "book"
+        return "spine", "page*", "stand", "book"
     return {
         "happy": ("down", "wave*", "stand", None),
         "wink": ("down", "wave*", "stand", None),
@@ -300,7 +321,8 @@ def _legs(who, kind, tick):
     left = leg + foot
     right = _mirror(leg + foot)
     if kind == "tap*" and (tick // 2) % 2:
-        right = _shift(_mirror(leg), drop_below=LEGS_Y + 2) + _shift(_mirror(foot), dy=-1)
+        toe = max(_mirror(foot))                         # the outermost foot pixel
+        right = [p for p in right if p != toe] + [(toe[0], toe[1] - 1, toe[2])]
     elif kind == "pop":  # hip popped left: weight on the left leg, the right knee bent out, foot up
         x, c = W - 1 - max(p[0] for p in leg), foot[0][2]   # inner edge of the right leg
         left = _shift(leg + foot, -1)
@@ -341,14 +363,21 @@ def sprite(who="quill", face="idle", bulb="idle", tick=0):
         _stamp(g, SKIRT, 4, TORSO_Y + len(torso))
 
     left, right, legs, extra = pose_for(who, face)
+    turning = (tick // 12) % 4 == 3
     if extra == "book":
-        _stamp(g, BOOK[(tick // 12) % 4 == 3], 5, 14)
+        _stamp(g, BOOK[turning], 5, 14)
+        if turning:
+            _put(g, TURN_PAGE)
     if left == "cross":
         _put(g, CROSS)
     else:
         wave = "wave1" if (tick // 3) % 2 else "wave2"
-        _put(g, ARMS[wave if left == "wave*" else left])
-        _put(g, _mirror(ARMS[wave if right == "wave*" else right]))
+        left = wave if left == "wave*" else left
+        if right == "page*":
+            right = "turn" if turning else "page"
+        right = wave if right == "wave*" else right
+        _put(g, ARMS[left] + FINGERS.get(left, []))
+        _put(g, _mirror(ARMS[right] + FINGERS.get(right, [])))
 
     if extra in ("notes", "hearts", "zzz"):
         art = {"notes": NOTE, "hearts": HEART, "zzz": ZED}[extra]
