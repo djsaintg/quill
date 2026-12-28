@@ -6,14 +6,14 @@ Where things stand for the next chat. The work below was committed and pushed to
 ## 2026-12-27: Plume's book + sprite fixes (tested live + approved by David, committed)
 - All in `quill/sprites.py`. **Book:** `BOOK` is now an 8x4 V (teal `g` cover tips: aurora maps `b` to the skirt's exact purple; cream `w`/`y` pages, spine at the bottom) stamped at (5, 14); arms `spine` (cups the spine from below) and `page`/`turn` (right hand on the far page edge, lifts it); `pose_for` returns `"spine", "page*"`, and `sprite()` picks `turn` + `TURN_PAGE` on the same tick as the turning frame. Cream pages because the hands (`s`) vanished against grey page shading.
 - **Fingers:** `FINGERS` dict, one white fingertip pixel per pose (chin, hip, wave1/2, up, shrug), mirrored with the arm. Left off clasp (lands on Quill's tie) and the page hand (white on white).
-- **Whistle** eyes moved up a row (row 1); the mouth is one pixel (row 4, col 5), David's pick after the first live test. Preview colours per theme: `/tmp/plume-book/render2.py` (who:face:tick:theme). **Foot tap** (`_legs`, `tap*`): leg and heel stay, only the outer toe pixel lifts.
-- Preview without the app: a PNG contact-sheet script was used (`/tmp/plume-book/render.py <repo> out.png who:face:tick ...`, needs system PIL; not in the repo).
+- **Whistle** eyes moved up a row (row 1); the mouth is one pixel (row 4, col 5), David's pick after the first live test. **Foot tap** (`_legs`, `tap*`): leg and heel stay, only the outer toe pixel lifts.
+- Preview without the app: a throwaway PIL script drew `sprite(who, face, tick)` frames to a PNG using `themes.palette(theme)` (always check **both** themes: aurora remaps colours). Then David recorded live clips (End key) and frames came out with `ffmpeg -vf fps=1,crop=...,tile=8x3`.
 - **To test:** `plume`, ask for something slow ("run `sleep 12`"): book + page turn after ~4 s. `quill` + same: whistle face, toe tap. Thinking (hand on chin), "hi" (wave), "run `false`" (shrug), a long job (proud, hands on hips).
 
 ## 2026-12-24: `/exit` crash in Konsole (fixed; tested by David 2026-12-27, committed)
 - **Bug:** on dalaran (Konsole 26.12), `/exit` left the window open with "Warning: Program '/bin/bash' crashed." Cause: `bin/quill` closed the window with `kill -HUP` on the window's shell, and Konsole reports any shell killed by a signal as a crash and keeps the tab. Konsole has no D-Bus "close tab", and `sendText` is blocked ("Security sensitive DBus API is disabled").
 - **Fix:** `bin/quill-shell.sh` defines `quill`/`plume` shell functions that run the launcher with `QUILL_HOOK=1` and `exit 0` on code 77. The launcher returns 77 instead of sending HUP only when the hook is set **and** the window's shell is its direct parent; otherwise HUP as before. `install.sh` links it into `~/.bashrc.d/` or adds a source line to `~/.bashrc`/`~/.zshrc`.
-- Installed on dalaran (line at the end of `~/.bashrc`). **tecra:** run `./install.sh` there after the next sync.
+- Installed on dalaran (line at the end of `~/.bashrc`). **tecra:** pulled + `./install.sh` run 2026-12-27 (hook line in `~/.bashrc`, no `~/.bashrc.d` there).
 - **Tested OK (2026-12-27).** Was: open a new Konsole window, `quill`, then `/exit` (and `/exit now`, Ctrl+Q twice): the window should close with no warning. `/terminal` should still leave you at a prompt. Then commit once David approves.
 
 ## What was built this chat
