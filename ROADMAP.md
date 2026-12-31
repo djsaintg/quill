@@ -3,6 +3,7 @@
 Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Next
+- [ ] **Bug (2026-12-31): text before a tool call is lost.** When Claude writes an answer and then runs a tool in the same turn, the bubble shows only the text after the last tool call, so the earlier answer never appears (a whole laptop review vanished behind a screenshot delete). Keep every text block of the turn in the bubble (lesson #370)
 - [ ] Check that messages sent from the Claude app or claude.ai during `/rc` (Remote Control) show up in Quill as "you (remote)"
 - [ ] `/exit` while Claude is still busy: wait for the current answer before the wrap-up, so the close countdown can't start early
 - [ ] Test the Unreleased changes in a real chat (see HANDOFF.md), then release v0.5.0
