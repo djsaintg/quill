@@ -20,6 +20,11 @@ Quill (and Plume) is a pixel desk-robot face for Claude Code. What's done is in 
 - [x] **Quill's foot tap** (thinking / whistle / huff): the whole leg bends at the knee, so it looks like stomping. Keep the leg and heel still and only lift the toe pixel(s) up and down
 - [x] **Quill's whistle face**: the left eye and the "o" mouth run together into one blob. Move the mouth down/off to the side, or shrink it, so there's at least a pixel of face between eye and mouth
 - [x] **Plume's reading book** (David, 2026-12-27): the flat book looked like hands on her waist. Now a half-open V book, one hand on the spine, the other on the page edge (turns the corner)
+- [ ] **Quill's foot tap, part 2** (David, 2026-12-31; thinking / whistle / huff): his foot is 3 pixels wide and today
+      only the toe pixel lifts 1, so it reads as curling his toes. Lift the toe 1 pixel *and* the middle pixel half a
+      pixel, heel stays down, so the whole foot pivots on the heel. The grid has no half pixels, so fake it: e.g. a
+      shaded/darker middle pixel on the up frame, a half-block cell if the renderer can, or an extra in-between frame
+      (middle up 1 for one tick). Code: `_legs()`, the `tap*` branch (~line 323) only moves `max(_mirror(foot))`
 - Where: all in `quill/sprites.py`: `ARMS` (`_arm(... hand=...)`, chin pose ~line 228), `LEGS` + `_legs()` (`tap*`, ~line 298), `FACES["whistle"]` (~line 170)
 
 ## Later / ideas
